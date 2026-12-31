@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node init && concurrently \"tsx watch src/server/index.ts\" \"vite --host 127.0.0.1\"",
+    "dev": "concurrently \"tsx watch src/server/index.ts\" \"vite --host 127.0.0.1\"",
     "server": "tsx src/server/index.ts",
-    "build": "node init && node scripts-clean.mjs && tsc -p tsconfig.server.json && vite build",
-    "start": "node init && node dist/server/server/index.js",
+    "build": "node scripts-clean.mjs && tsc -p tsconfig.server.json && vite build",
+    "start": "node dist/server/server/index.js",
     "test": "npm run build && npm run selftest",
     "install:browser": "playwright install chromium",
     "selftest": "node scripts/selftest.mjs",
